@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny Confirmation Page</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    overflow:hidden;
+}
+
+.container{
+
+    width:90%;
+    max-width:700px;
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    text-align:center;
+
+}
+
+h1{
+
+    color:#333;
+    margin-bottom:15px;
+    font-size:35px;
+
+}
+
+p{
+
+    color:#666;
+    margin-bottom:25px;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    border-radius:12px;
+    border:2px solid #ddd;
+    font-size:18px;
+    outline:none;
+    transition:.3s;
+
+}
+
+input:focus,
+textarea:focus{
+
+    border-color:#667eea;
+
+}
+
+textarea{
+
+    min-height:180px;
+    resize:none;
+
+}
+
+.submitBtn{
+
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#667eea;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.submitBtn:hover{
+
+    background:#4d5de0;
+
+}
+
+.popup{
+
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+
+}
+
+.popupBox{
+
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:420px;
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    transition:.25s;
+
+}
+
+.popupBox h2{
+
+    margin-bottom:15px;
+    color:#333;
+
+}
+
+.popupBox p{
+
+    margin-bottom:25px;
+
+}
+
+#yes{
+
+    padding:12px 25px;
+    background:#28a745;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+
+}
+
+#no{
+
+    padding:12px 25px;
+    background:#dc3545;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    margin-left:15px;
+
+}
+
+.success{
+
+    display:none;
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:450px;
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+}
+
+.success h2{
+
+    color:#28a745;
+    margin-bottom:15px;
+
+}
+
+.success p{
+
+    color:#555;
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.container{
+
+    padding:25px;
+
+}
+
+h1{
+
+    font-size:50px;
+
+}
+
+textarea{
+
+    min-height:140px;
+
+}
+
+}
+.mouse{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.mouse img{
+    width:150px;
+    max-width:35vw;
+    animation:bounce 1.5s infinite ease-in-out;
+}
+
+@keyframes bounce{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px) rotate(5deg);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+.mouse{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.mouse img{
+    width: 100px;px;
+    height:200px;
+    
+    ;
+}
+.lockOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    z-index:999;
+    display:none;
+}
+
+</style>
+
+</head>
+<body>
+    <div class="lockOverlay" id="lockOverlay"></div>
+    <div class="mouse">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjAirezrWzwB4EJ8QSGmKtkqqGAnjos687RVIh2xE45Q&s=10" alt="Smiling Mickey">
+</div>
+
+<div class="container">
+
+<h1>✨ Welcome ✨</h1>
+
+<p>Fill your details below.</p>
+
+<input
+type="text" id="name"value="hello medam ji"readonly>
+
+<textarea
+id="message">
+would you like to be my.....😊😜.</textarea>
+
+
+<button
+class="submitBtn"
+onclick="showPopup()">
+Submit
+</button>
+
+</div>
+
+<div
+class="popup"
+id="popup">
+
+<div
+class="popupBox"
+id="popupBox">
+
+<h2>😊 Confirmation</h2>
+
+<p>Are you sure you want to submit?</p>
+
+<button id="yes">Yes ❤️</button>
+
+<button id="no">No 😜</button>
+
+</div>
+
+</div>
+
+<div
+class="success"
+id="success">
+
+<h2>🎉 Thank you for accepting!</h2>
+
+<p>Thank you for submitting your message.</p>
+
+</div>
+
+<script>
+    const lockOverlay = document.getElementById("lockOverlay");
+    
+
+
+const popup=document.getElementById("popup");
+const popupBox=document.getElementById("popupBox");
+const success=document.getElementById("success");
+
+function showPopup(){
+
+let name=document.getElementById("name").value.trim();
+let message=document.getElementById("message").value.trim();
+
+if(name=="" || message==""){
+
+alert("Please fill all the details.");
+
+return;
+
+}
+
+popup.style.display="block";
+
+}
+
+document.getElementById("no").addEventListener("mouseenter",function(){
+
+let maxX=window.innerWidth-popupBox.offsetWidth;
+
+let maxY=window.innerHeight-popupBox.offsetHeight;
+
+let x=Math.random()*maxX;
+
+let y=Math.random()*maxY;
+
+popupBox.style.left=x+"px";
+
+popupBox.style.top=y+"px";
+
+popupBox.style.transform="rotate("+(Math.random()*360)+"deg)";
+
+});
+
+document.getElementById("yes").addEventListener("click",function(){
+
+popup.style.display="none";
+
+success.style.display="block";
+
+document.getElementById("name").value="";
+
+document.getElementById("message").value="";
+
+setTimeout(function(){
+
+success.style.display="none";
+
+},3000);
+
+});
+
+</script>
+
+</body>
+</html>
